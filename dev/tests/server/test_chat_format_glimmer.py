@@ -172,6 +172,13 @@ class GlimmerReadingTests(unittest.TestCase):
             ("Check.", "", [("weather", {"city": "Paris", "days": 3})]),
         )
 
+    def test_commentary_before_a_call_is_content_not_the_call_header(self):
+        self.assert_reads(
+            " to=commentary<|message|>Calling the weather tool.<|eom|>"
+            + glimmer_call("weather", {"city": "Paris"}),
+            ("", "Calling the weather tool.", [("weather", {"city": "Paris"})]),
+        )
+
     def test_parallel_calls_without_reasoning(self):
         self.assert_reads(
             first(glimmer_call("weather", {"city": "São Paulo", "units": "metric"}))
