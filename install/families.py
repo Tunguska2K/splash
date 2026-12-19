@@ -57,9 +57,8 @@ FLINT_SAMPLING = SamplingDefaults(temperature=1.0, top_p=0.95, top_k=20)
 # What Inkling 2's GGUF release states (general.sampling.temp, top_p, top_k):
 # temperature 1.0 over every token.
 INKLING2_SAMPLING = SamplingDefaults(temperature=1.0, top_p=1.0, top_k=0)
-# What Muse Glimmer's release states (generation_config.json do_sample
-# false): greedy decoding.
-GLIMMER_SAMPLING = SamplingDefaults(temperature=0.0, top_p=1.0, top_k=0)
+# Muse Glimmer 1.5's published generation defaults.
+GLIMMER_SAMPLING = SamplingDefaults(temperature=1.0, top_p=0.95, top_k=64)
 
 
 @dataclass(frozen=True)

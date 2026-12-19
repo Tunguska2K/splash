@@ -285,8 +285,8 @@ class ChatFormat:
     # The template's placeholder for one image, one token, which the server
     # widens to the image's tokens; None for a template without one.
     image_pad: str | None
-    # The headers that open the answer, which the server drops (Muse
-    # Glimmer's message to the user); none for the others.
+    # The headers that open visible assistant text, which the server drops
+    # (Muse Glimmer's messages to the user and commentary); none for the others.
     answer_opens: tuple[str, ...] = ()
     # The end of the generation prompt that the model's first message
     # continues and each later one repeats (Muse Glimmer's
@@ -537,7 +537,10 @@ GLIMMER = ChatFormat(
     # A tool result is <|start|>tool NAME.
     turn_openings=("<|start|>user", "<|start|>assistant", "<|start|>tool"),
     image_pad="<|patch|>",
-    answer_opens=("<|start|>assistant to=user<|message|>",),
+    answer_opens=(
+        "<|start|>assistant to=user<|message|>",
+        "<|start|>assistant to=commentary<|message|>",
+    ),
     output_prefix="<|start|>assistant",
     function_defaults=(
         ("description", ""),

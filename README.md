@@ -75,7 +75,13 @@ Splash automatically selects a matching DFlash2 draft for each model below.
 | Qwen3.8-Flash-Next | [`ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0`](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/tree/main) | [`mlx-community/Qwen3.8-Flash-Next-4bit`](https://huggingface.co/mlx-community/Qwen3.8-Flash-Next-4bit/tree/main) |
 | Flint | [`unsloth/flint-GGUF:UD-Q4_K_XL`](https://huggingface.co/unsloth/flint-GGUF/tree/main) | [`mlx-community/flint-mixed-3-4bit`](https://huggingface.co/mlx-community/flint-mixed-3-4bit/tree/main) |
 | Inkling-2-Mini | [`unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M`](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF/tree/main) | [`mlx-community/Inkling-2-Mini-4bit`](https://huggingface.co/mlx-community/Inkling-2-Mini-4bit/tree/main) |
-| Muse Glimmer | [`unsloth/Muse-Glimmer-30B-GGUF:UD-Q4_K_XL`](https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/tree/main) | [`Jundot/Muse-Glimmer-30B-oQ4e`](https://huggingface.co/Jundot/Muse-Glimmer-30B-oQ4e/tree/main) |
+| Muse Glimmer 1.0 | [`unsloth/Muse-Glimmer-30B-GGUF:UD-Q4_K_XL`](https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/tree/main) | [`Jundot/Muse-Glimmer-30B-oQ4e`](https://huggingface.co/Jundot/Muse-Glimmer-30B-oQ4e/tree/main) |
+| Muse Glimmer 1.5 | [`meta-models/Muse-Glimmer-1.5-30B-GGUF`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/tree/main) | [`meta-models/Muse-Glimmer-1.5-30B-MLX-oQ4e`](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-MLX-oQ4e/tree/main) |
+
+Glimmer 1.0 and 1.5 share kernels but declare different native context windows;
+Splash reads the release's value instead of applying one family's window to
+both. For the 1.5 draft preparation, M5 Pro measurements and current vision
+status, see [Muse Glimmer 1.5](docs/muse-glimmer-1.5.md).
 
 Use `--model OWNER/REPO:VARIANT` to select a GGUF variant.
 

@@ -337,6 +337,24 @@ std::optional<SizeDifference> sizeDifference(NSDictionary *text, const QwenHybri
                          {"num_key_value_heads", target.attentionKvHeads},
                          {"head_dim", target.attentionHeadDimension}});
 }
+std::optional<SizeDifference> sizeDifference(NSDictionary *text, const MuseGlimmerLayout &target,
+                                             TargetSource source) {
+  if (const auto difference = sizeDifference(text, target.family, source,
+                                             {{"hidden_size", target.hiddenSize},
+                                              {"num_hidden_layers", target.layers},
+                                              {"vocab_size", target.vocabularySize},
+                                              {"num_attention_heads", target.attentionQueryHeads},
+                                              {"num_key_value_heads", target.attentionKvHeads},
+                                              {"head_dim", target.attentionHeadDimension}}))
+    return difference;
+  NSNumber *value = requireNumber(text[@"max_position_embeddings"], "text config max_position_embeddings");
+  const uint32_t context = value.unsignedIntValue;
+  if (context != kMuseGlimmerContextTokens && context != kMuseGlimmer15ContextTokens)
+    return SizeDifference{6, "max_position_embeddings: " + std::string(sourceName(source)) + " " +
+                                 value.description.UTF8String + ", Glimmer supports 131072 or 1048576"};
+  return std::nullopt;
+}
+
 // Inkling-2-Mini's sizes: its weight layers, which its steps run more
 // applications of, and its own window (modelContextTokens, above the context
 // it is served at) at model_max_length, its release config's key, which the
@@ -1510,9 +1528,12 @@ ModelDescriptor describeSourceModel(std::string name, std::string_view targetFor
   std::visit([&](auto &layout) {
     // Muse Glimmer's check reads the config's stop tokens beside its text
     // config's.
-    if constexpr (std::is_same_v<std::decay_t<decltype(layout)>, MuseGlimmerLayout>)
+    if constexpr (std::is_same_v<std::decay_t<decltype(layout)>, MuseGlimmerLayout>) {
+      // Glimmer 1.0 and 1.5 share kernels but not their declared context.
+      layout.nativeContextTokens = requireWhole(text[@"max_position_embeddings"],
+                                                "text config max_position_embeddings");
       validateTextConfig(config, text, layout, targetSource);
-    else
+    } else
       validateTextConfig(text, layout, targetSource);
     if (targetSource == TargetSource::Safetensors) requireQuantization(config, schemes);
     if (targetSource == TargetSource::Gguf && layout.ffnKind == QwenFfnKind::SparseMoe)

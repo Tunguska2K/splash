@@ -60,6 +60,8 @@ inline constexpr uint64_t kMuseGlimmerSlidingLayers = [] {
 // What its queries are multiplied by after their weightless RMS norm (its
 // config's qk_scale_factor).
 inline constexpr float kMuseGlimmerQueryScale = 3.87F;
+inline constexpr uint32_t kMuseGlimmerContextTokens = 131'072;
+inline constexpr uint32_t kMuseGlimmer15ContextTokens = 1'048'576;
 
 struct MuseGlimmerLayout final : QwenHybridLayout {
   // Its config's text model type and its GGUFs' architecture; its
@@ -69,9 +71,10 @@ struct MuseGlimmerLayout final : QwenHybridLayout {
   static constexpr bool loadsSafetensors = true;
   static constexpr ops::VisionTower visionTower = ops::VisionTower::MuseGlimmer;
 
-  // Its context is the native one: its full layers have no RoPE to stretch.
+  // Glimmer 1.0's native context; describeSourceModel reads the release's
+  // declared context before validating or assembling its descriptor.
   constexpr MuseGlimmerLayout()
-      : QwenHybridLayout{{.nativeContextTokens = 131'072,
+      : QwenHybridLayout{{.nativeContextTokens = kMuseGlimmerContextTokens,
                           .layers = kMuseGlimmerLayers,
                           .hiddenSize = 6656,
                           .vocabularySize = 202'048,
